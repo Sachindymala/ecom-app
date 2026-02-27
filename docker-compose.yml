@@ -1,0 +1,50 @@
+
+version: '3.8'
+
+services:
+
+  # ──────────────────────────────────────────────
+  # Default: runs with in-memory H2
+  # ──────────────────────────────────────────────
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+
+  # ──────────────────────────────────────────────
+  # MySQL setup — uncomment below, comment out app above
+  # ──────────────────────────────────────────────
+  # app:
+  #   build: .
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     - SPRING_PROFILES_ACTIVE=mysql
+  #     - MYSQL_HOST=mysql
+  #     - MYSQL_PORT=3306
+  #     - MYSQL_DB=ecomdb
+  #     - MYSQL_USER=root
+  #     - MYSQL_PASSWORD=root
+  #   depends_on:
+  #     mysql:
+  #       condition: service_healthy
+
+  # mysql:
+  #   image: mysql:8.0
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: root
+  #     MYSQL_DATABASE: ecomdb
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+# volumes:
+#   mysql_data:
