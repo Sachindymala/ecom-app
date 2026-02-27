@@ -1,0 +1,19 @@
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - chmod +x gradlew
+    - ./gradlew clean assemble --no-daemon
+  tags:
+    - docker
+
+test:
+  stage: test
+  script:
+    - chmod +x gradlew
+    - ./gradlew test --no-daemon
+  tags:
+    - docker
